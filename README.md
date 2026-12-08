@@ -110,6 +110,10 @@ cd ~/personal-agent-asset
 git pull                    # 软链接模式下，拉取后即生效
 ```
 
+## 本地研究助手
+
+用 `python -m automations.run research-radar --dry-run --locale zh_cn` 手动预览 arXiv 研究简报。预览不会发送通知或写入状态。选中论文后，可以用 `arxiv-paper-reader` 深读；模型配置和偏好反馈见 [本地任务指南](AUTOMATIONS.md)。仓库不配置 GitHub Actions 自动触发这些任务。
+
 ## 新增一个 Skill
 
 ```bash

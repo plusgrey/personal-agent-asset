@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import tempfile
 import unittest
+from contextlib import redirect_stdout
+from io import StringIO
 from pathlib import Path
 
 from automations.config import Config
@@ -30,14 +32,16 @@ class AutomationTests(unittest.TestCase):
             store.save()
             self.assertEqual([], StateStore(Path(tmp), "task").unseen(["same"]))
 
-    def test_quant_interview_dry_run_does_not_persist_state(self) -> None:
+    def test_quant_interview_dry_run_only_prints_a_preview(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             notifier = RecordingNotifier()
             config = Config(state_dir=Path(tmp), dry_run=True)
-            result = run_task("quant-interview", config, FakeProvider(), notifier)
+            with redirect_stdout(StringIO()) as preview:
+                result = run_task("quant-interview", config, FakeProvider(), notifier)
             self.assertFalse(list(Path(tmp).glob("*.json")))
             self.assertEqual(2, result["new_items"])
-            self.assertEqual(1, len(notifier.messages))
+            self.assertFalse(notifier.messages)
+            self.assertIn("New probability question?", preview.getvalue())
 
 
 if __name__ == "__main__":

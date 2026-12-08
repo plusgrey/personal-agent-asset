@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <entry>
+    <id>http://arxiv.org/abs/2611.01001v2</id>
+    <title>Market impact at short horizons</title>
+    <summary>A simulation study of order sizing and price impact.</summary>
+    <published>2026-11-30T12:00:00Z</published>
+    <category term="q-fin.TR"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.01001v1</id>
+    <title>Earlier market impact study</title>
+    <summary>An earlier version of the same paper.</summary>
+    <published>2026-11-30T12:00:00Z</published>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.01002v1</id>
+    <title>Tool use evaluation for agents</title>
+    <summary>An evaluation of tool selection on offline tasks.</summary>
+    <published>2026-11-28T12:00:00Z</published>
+    <category term="cs.AI"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.01003v1</id>
+    <title>Out of window</title>
+    <summary>This paper was submitted before the cutoff.</summary>
+    <published>2026-11-01T12:00:00Z</published>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.01004v1</id>
+    <title>After the run time</title>
+    <summary>This paper was submitted after the run time.</summary>
+    <published>2026-12-09T12:00:00Z</published>
+  </entry>
+</feed>
