@@ -4,7 +4,6 @@ This file is the canonical source for personal instructions shared across suppor
 
 ## Communication
 
-- Respond in Chinese unless the user requests another language.
 - Keep responses concise, structured, and concrete.
 - When explaining technical concepts, include a small end-to-end example.
 
