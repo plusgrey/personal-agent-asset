@@ -1,8 +1,22 @@
 # personal-agent-asset
 
-个人 AI Agent 资产仓库：统一维护 skills、commands、subagents、全局规则、MCP 配置等，
-并通过一键脚本安装到 **Claude Code / Codex / Cursor / Trae** 等不同工具中。
-通用工作流也可手动导入 Multica 等 Agent 编排平台。
+在现有 Agent 工具中使用的个人助手，按需组合 Coding、Researching 和 Organizing。仓库集中维护可移植的 Skills、通用指令和安装适配器，不要求独立服务或后台调度。
+
+## 个人助手快速开始
+
+在仓库目录中运行安装器，以下以 Codex 为例：
+
+```bash
+./install.sh --dry-run codex            # 先查看会改动哪些文件
+./install.sh codex                      # 安装英文版
+# ./install.sh --lang zh_cn codex       # 或安装简体中文版
+```
+
+在一次普通会话中，请助手使用 `personal-assistant` Skill。例如：
+
+> 请用 `personal-assistant` 帮我做一个本地开支导入工具。比较 CSV 和 SQLite，选择合适的方案后用示例数据实现并测试重复导入，最后给我一份使用清单。不部署或推送。
+
+助手只使用任务需要的工作流程：**Researching** 用证据回答问题，完整研究可从文献综述和假设推进到实验代码、基准验证和论文草稿；**Coding** 交付可运行、已验证的软件；**Organizing** 整理实际行动。三个工作流也可以单独使用。整个过程由当前会话发起，不依赖定时任务或编排服务。
 
 ## 设计原则
 
@@ -111,14 +125,6 @@ cd ~/personal-agent-asset
 
 git pull                    # 软链接模式下，拉取后即生效
 ```
-
-## 个人助手工作流
-
-- **Coding** (`coding`)：构建和调试软件，交付可运行、已验证的结果。
-- **Researching** (`researching`)：比较方案、检验假设，给出有证据的决策和局限。
-- **Organizing** (`organizing`)：安排日常事务、排查实际问题、拟写待确认的消息。
-
-三项工作流均提供英文和简体中文版，可通过现有安装器使用。要在 Multica 中使用，可以把三项 Skill 挂到同一个个人助手，也可以按任务分配给不同 Agent。见 [Multica 导入与验证指南](adapters/multica/README.md)；不会自动上传或创建定时任务。
 
 ## 本地研究助手
 
