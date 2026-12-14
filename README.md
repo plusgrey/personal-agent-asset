@@ -4,15 +4,16 @@
 
 ## 个人助手快速开始
 
-在仓库目录中运行安装器，以下以 Codex 为例：
+安装 [Pi](https://pi.dev/docs/latest) 后，可直接载入仓库的 Skills，不必先修改全局配置：
 
 ```bash
-./install.sh --dry-run codex            # 先查看会改动哪些文件
-./install.sh codex                      # 安装英文版
-# ./install.sh --lang zh_cn codex       # 或安装简体中文版
+./scripts/pi-assistant.sh               # 默认仅暴露读取和搜索工具
+./scripts/pi-assistant.sh --lang zh_cn --work  # 显式启用编辑和 Shell 工具
 ```
 
-在一次普通会话中，请助手使用 `personal-assistant` Skill。例如：
+在 Pi 中用 `/login` 配置模型服务、用 `/model` 选择模型，然后调用 `/skill:personal-assistant`。选择 Claude 或 GPT、跨项目安装和权限说明见 [Pi 使用指南](adapters/pi/README.md)。其他工具仍可通过下文的安装器使用这些 Skills。
+
+例如，在启用工作区工具的会话中可提出：
 
 > 请用 `personal-assistant` 帮我做一个本地开支导入工具。比较 CSV 和 SQLite，选择合适的方案后用示例数据实现并测试重复导入，最后给我一份使用清单。不部署或推送。
 
@@ -32,7 +33,7 @@
 personal-agent-asset/
 ├── README.md
 ├── AGENTS.md                   # 个人通用指令的唯一源文件
-├── install.sh                  # 一键安装入口：./install.sh [claude|codex|cursor|trae|all]
+├── install.sh                  # 一键安装入口：./install.sh [claude|codex|cursor|pi|trae|all]
 │
 ├── skills/                     # ⭐ 核心资产：Agent Skills（SKILL.md 标准）
 │   ├── en/                     # 英文版（默认安装）
@@ -59,6 +60,7 @@ personal-agent-asset/
 │   ├── claude-code/            # → ~/.claude/{skills,commands,agents,CLAUDE.md}
 │   ├── codex/                  # → ~/.codex/{skills,prompts,AGENTS.md,config.toml}
 │   ├── cursor/                 # → ~/.cursor/{skills,commands,agents,mcp.json}
+│   ├── pi/                     # → ~/.pi/agent/{skills,AGENTS.md}
 │   ├── multica/                # 本地导出 .skill，按需手动导入
 │   └── trae/                   # → Trae 对应目录（待实现）
 │
@@ -67,6 +69,7 @@ personal-agent-asset/
 │
 └── scripts/                    # 仓库维护工具
     ├── new-skill.sh            # 从模板创建新 skill
+    ├── pi-assistant.sh         # 在当前目录启动 Pi 并载入本仓库 Skills
     ├── validate.sh             # 校验 SKILL.md frontmatter、脚本语法
     └── templates/              # 新建资产用的模板
 ```
@@ -91,14 +94,14 @@ adapter_apply()  {                              # 同步资产
 
 ## 资产映射
 
-| 资产 | Claude Code | Codex | Cursor |
-| --- | --- | --- | --- |
-| `skills/` | `~/.claude/skills/` | `~/.codex/skills/` | `~/.cursor/skills/` |
-| `commands/` | `~/.claude/commands/` | `~/.codex/prompts/` | `~/.cursor/commands/` |
-| `agents/` | `~/.claude/agents/` | — | — |
-| 根目录 `AGENTS.md` | `~/.claude/CLAUDE.md` | `~/.codex/AGENTS.md` | 暂不自动安装 |
-| `mcp/servers.json` | `claude mcp add` / `~/.claude.json` | `~/.codex/config.toml` | `~/.cursor/mcp.json` |
-| `hooks/` | `~/.claude/settings.json` | — | — |
+| 资产 | Claude Code | Codex | Cursor | Pi |
+| --- | --- | --- | --- | --- |
+| `skills/` | `~/.claude/skills/` | `~/.codex/skills/` | `~/.cursor/skills/` | `~/.pi/agent/skills/` |
+| `commands/` | `~/.claude/commands/` | `~/.codex/prompts/` | `~/.cursor/commands/` | — |
+| `agents/` | `~/.claude/agents/` | — | — | — |
+| 根目录 `AGENTS.md` | `~/.claude/CLAUDE.md` | `~/.codex/AGENTS.md` | 暂不自动安装 | `~/.pi/agent/AGENTS.md` |
+| `mcp/servers.json` | `claude mcp add` / `~/.claude.json` | `~/.codex/config.toml` | `~/.cursor/mcp.json` | — |
+| `hooks/` | `~/.claude/settings.json` | — | — | — |
 
 ## AGENTS.md
 
@@ -106,6 +109,7 @@ adapter_apply()  {                              # 同步资产
 
 - Claude Code：`~/.claude/CLAUDE.md`
 - Codex：`~/.codex/AGENTS.md`
+- Pi：`~/.pi/agent/AGENTS.md`（可用 `PI_CODING_AGENT_DIR` 指定其他目录）
 
 具体项目仍应在各自仓库根目录维护自己的 `AGENTS.md`；大型项目可以在子目录增加更具体的指令。不要把项目构建命令或项目架构写进这里。
 
@@ -118,6 +122,7 @@ cd ~/personal-agent-asset
 ./install.sh                # 安装英文 skill 到本机检测到的所有工具（默认 en）
 ./install.sh --lang zh_cn   # 改为安装简体中文 skill
 ./install.sh --lang en claude codex  # 安装英文版到指定工具
+./install.sh --dry-run pi   # 预览 Pi 的 Skills 和 AGENTS.md 安装
 ./install.sh --dry-run      # 只打印将要执行的操作，不做任何修改
 ./install.sh --copy         # 复制文件，不建软链接
 ./install.sh --uninstall    # 删除本仓库创建的软链接

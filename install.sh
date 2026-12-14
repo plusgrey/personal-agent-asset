@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # One-click installer for personal agent assets.
-#   ./install.sh [options] [claude|codex|cursor|trae|all ...]
+#   ./install.sh [options] [claude|codex|cursor|pi|trae|all ...]
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 export REPO_ROOT
 
-ALL_TOOLS="claude-code codex cursor trae"
+ALL_TOOLS="claude-code codex cursor pi trae"
 
 usage() {
   cat <<EOF
@@ -16,6 +16,7 @@ Targets:
   claude | claude-code    Claude Code
   codex                   OpenAI Codex CLI
   cursor                  Cursor
+  pi                      Pi coding agent
   trae                    Trae
   all                     every tool detected on this machine (default)
 
@@ -44,7 +45,7 @@ while [ $# -gt 0 ]; do
     -h|--help) usage; exit 0 ;;
     all) targets="$targets all" ;;
     claude|claude-code) targets="$targets claude-code" ;;
-    codex|cursor|trae) targets="$targets $1" ;;
+    codex|cursor|pi|trae) targets="$targets $1" ;;
     *) echo "unknown argument: $1" >&2; usage >&2; exit 1 ;;
   esac
   shift
