@@ -60,12 +60,44 @@ class PiAdapterTests(unittest.TestCase):
         backup, = self.agent_dir.glob("AGENTS.md.bak.*")
         self.assertEqual("Existing instructions\n", backup.read_text(encoding="utf-8"))
 
+        obsolete = assistant.with_name("retired-skill")
+        obsolete.symlink_to(ROOT / "skills" / "en" / obsolete.name)
         uninstall = self.run_script(INSTALLER, "--uninstall", "pi")
         self.assertEqual(0, uninstall.returncode, uninstall.stderr)
         self.assertFalse(assistant.is_symlink())
+        self.assertFalse(obsolete.is_symlink())
         self.assertFalse(instructions.is_symlink())
         self.assertEqual("{}\n", private.read_text(encoding="utf-8"))
         self.assertTrue(backup.is_file())
+
+    def test_upgrade_prunes_only_obsolete_repo_skill_links(self) -> None:
+        skills = self.agent_dir / "skills"
+        skills.mkdir(parents=True)
+        obsolete = skills / "personal-assistant"
+        obsolete.symlink_to(ROOT / "skills" / "en" / obsolete.name)
+        coding = skills / "coding"
+        coding.symlink_to(ROOT / "skills" / "en" / "coding")
+        custom = skills / "custom-skill"
+        custom.mkdir()
+        external = skills / "external-skill"
+        external.symlink_to(self.workspace / "external-skill")
+        alias = skills / "custom-alias"
+        alias.symlink_to(ROOT / "skills" / "en" / "coding")
+
+        preview = self.run_script(INSTALLER, "--dry-run", "--lang", "zh_cn", "pi")
+        self.assertEqual(0, preview.returncode, preview.stderr)
+        self.assertIn(f"[dry-run] rm {obsolete}", preview.stdout)
+        self.assertTrue(obsolete.is_symlink())
+        self.assertFalse((skills / "assistant").is_symlink())
+
+        upgrade = self.run_script(INSTALLER, "--lang", "zh_cn", "pi")
+        self.assertEqual(0, upgrade.returncode, upgrade.stderr)
+        self.assertFalse(obsolete.is_symlink())
+        self.assertEqual(ROOT / "skills" / "zh_cn" / "assistant", (skills / "assistant").resolve())
+        self.assertEqual(ROOT / "skills" / "zh_cn" / "coding", coding.resolve())
+        self.assertTrue(custom.is_dir())
+        self.assertEqual(self.workspace / "external-skill", external.readlink())
+        self.assertEqual(ROOT / "skills" / "en" / "coding", alias.readlink())
 
     def test_dry_run_does_not_create_the_agent_directory(self) -> None:
         result = self.run_script(INSTALLER, "--dry-run", "pi")

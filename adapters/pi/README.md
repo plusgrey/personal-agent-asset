@@ -40,4 +40,4 @@ Using Pi's `openai-codex` provider connects to the Codex model service; it does 
 ./install.sh pi
 ```
 
-The optional installer links the selected skills and `AGENTS.md` into `~/.pi/agent`, or the directory set by `PI_CODING_AGENT_DIR`. It leaves Pi's credentials, settings, and extensions untouched. Existing unmanaged files at the exact destinations are backed up by the shared installer. Use `./install.sh --uninstall pi` to remove links created by this repository. Plain `pi` then uses the normal resource discovery of your active Pi configuration.
+The optional installer links the selected skills and `AGENTS.md` into `~/.pi/agent`, or the directory set by `PI_CODING_AGENT_DIR`. Rerun it after a skill rename or removal to add current skills and prune obsolete links made by this repo. It leaves Pi's credentials, settings, and extensions untouched. Existing unmanaged files at the exact destinations are backed up by the shared installer. Use `./install.sh --uninstall pi` to remove this repo's links, including obsolete skill links. Plain `pi` uses the normal resource discovery of your active Pi configuration.

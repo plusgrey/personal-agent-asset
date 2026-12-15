@@ -129,9 +129,23 @@ def fetch_source(aid: str, out: Path) -> bool:
     return False
 
 
+def resolve_source_file(path: Path, root: Path) -> Path | None:
+    try:
+        resolved = path.resolve()
+        if resolved.is_relative_to(root) and resolved.is_file():
+            return resolved
+    except (OSError, RuntimeError, ValueError):
+        return None
+    return None
+
+
 def find_main_tex(src: Path) -> Path | None:
+    src = src.resolve()
     cands = []
-    for p in src.rglob("*.tex"):
+    for candidate in src.rglob("*.tex"):
+        p = resolve_source_file(candidate, src)
+        if p is None:
+            continue
         try:
             t = p.read_text(errors="ignore")
         except OSError:
@@ -146,19 +160,24 @@ INPUT_RE = re.compile(r"\\(input|include|subfile)\s*\{([^}]+)\}")
 
 
 def inline_inputs(path: Path, root: Path, depth: int = 0, seen: set | None = None) -> str:
+    root = root.resolve()
+    source = resolve_source_file(path, root)
     seen = seen if seen is not None else set()
-    if depth > 10 or path in seen:
+    if source is None or depth > 10 or source in seen:
         return ""
-    seen.add(path)
-    text = path.read_text(errors="ignore")
+    seen.add(source)
+    text = source.read_text(errors="ignore")
     # drop full-line comments to cut noise
     text = "\n".join(l for l in text.splitlines() if not l.lstrip().startswith("%"))
 
     def repl(m: re.Match) -> str:
         name = m.group(2).strip()
-        for cand in (root / name, root / f"{name}.tex", path.parent / name, path.parent / f"{name}.tex"):
-            if cand.is_file():
-                return f"\n% ---- begin {name} ----\n{inline_inputs(cand, root, depth + 1, seen)}\n% ---- end {name} ----\n"
+        if Path(name).is_absolute():
+            return m.group(0)
+        for cand in (root / name, root / f"{name}.tex", source.parent / name, source.parent / f"{name}.tex"):
+            included = resolve_source_file(cand, root)
+            if included is not None:
+                return f"\n% ---- begin {name} ----\n{inline_inputs(included, root, depth + 1, seen)}\n% ---- end {name} ----\n"
         return m.group(0)
 
     return INPUT_RE.sub(repl, text)

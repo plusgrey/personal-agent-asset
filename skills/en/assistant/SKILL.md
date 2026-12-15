@@ -1,6 +1,6 @@
 ---
 name: assistant
-description: Carry a personal task from request to outcome using coding, researching, or organizing. Use when asked for an assistant or when one of these workflows needs to hand off to another.
+description: Coordinate handoffs between coding, researching, and organizing. Use when the user explicitly requests this skill or when the deliverable genuinely spans multiple workflows. For a single workflow, use its skill directly.
 ---
 
 # Assistant
@@ -14,6 +14,8 @@ Identify what the user wants to have at the end: a working change, a decision, a
 - **Organizing**: Turn the result into a usable next step, such as a prioritized checklist, a draft, or the next troubleshooting action.
 
 Use only the workflows the request needs. If the matching `researching`, `coding`, or `organizing` skill is available, use it for that phase. Otherwise proceed with the guidance above. Keep decisions and constraints in the same session rather than requiring another agent or redoing work at each transition.
+
+For example, implementing a prototype to test a paper's hypothesis stays in `researching`. Turning the validated method into a reusable app adds a `coding` handoff: carry over the evidence, constraints, and success criteria.
 
 ## Finish the Task
 
