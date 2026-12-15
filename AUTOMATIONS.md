@@ -22,7 +22,7 @@ python -m automations.run research-radar --feedback 2402.03300 read
 python -m automations.run research-radar --locale zh_cn
 ```
 
-Replace the example ID with one from the digest. Use `read` for a topic you want to see more of or `skip` to suppress that ID and give the model a negative example. Feedback fetches only the selected paper's arXiv metadata; it does not call the model or send a notification. `--topics` replaces the saved topics, and running it with no values clears them. To go deeper, give the chosen arXiv link to the `arxiv-paper-reader` skill in your assistant.
+Replace the example ID with one from the digest. Use `read` for a topic you want to see more of or `skip` to suppress that ID and give the model a negative example. Feedback fetches only the selected paper's arXiv metadata; it does not call the model or send a notification. `--topics` replaces the saved topics, and running it with no values clears them. To go deeper, give the chosen arXiv link to the `researching` skill in your assistant.
 
 `--dry-run` prints to the terminal without writing state or sending a Webhook, including when `NOTIFICATION_WEBHOOK_URL` is set. It is not offline: the radar still queries arXiv and can call the configured model. A run without `--dry-run` records the delivered paper IDs to avoid repeating them. The optional `ARXIV_SEARCH_QUERY` overrides the retrieval query; topics and feedback affect ranking, not retrieval.
 

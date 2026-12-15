@@ -11,11 +11,11 @@
 ./scripts/pi-assistant.sh --lang zh_cn --work  # 显式启用编辑和 Shell 工具
 ```
 
-在 Pi 中用 `/login` 配置模型服务、用 `/model` 选择模型，然后调用 `/skill:personal-assistant`。选择 Claude 或 GPT、跨项目安装和权限说明见 [Pi 使用指南](adapters/pi/README.md)。其他工具仍可通过下文的安装器使用这些 Skills。
+在 Pi 中用 `/login` 配置模型服务、用 `/model` 选择模型，然后调用 `/skill:assistant`。选择 Claude 或 GPT、跨项目安装和权限说明见 [Pi 使用指南](adapters/pi/README.md)。其他工具仍可通过下文的安装器使用这些 Skills。
 
 例如，在启用工作区工具的会话中可提出：
 
-> 请用 `personal-assistant` 帮我做一个本地开支导入工具。比较 CSV 和 SQLite，选择合适的方案后用示例数据实现并测试重复导入，最后给我一份使用清单。不部署或推送。
+> 请用 `assistant` 帮我做一个本地开支导入工具。比较 CSV 和 SQLite，选择合适的方案后用示例数据实现并测试重复导入，最后给我一份使用清单。不部署或推送。
 
 助手只使用任务需要的工作流程：**Researching** 用证据回答问题，完整研究可从文献综述和假设推进到实验代码、基准验证和论文草稿；**Coding** 交付可运行、已验证的软件；**Organizing** 整理实际行动。三个工作流也可以单独使用。整个过程由当前会话发起，不依赖定时任务或编排服务。
 
@@ -133,7 +133,7 @@ git pull                    # 软链接模式下，拉取后即生效
 
 ## 本地研究助手
 
-用 `python -m automations.run research-radar --dry-run --locale zh_cn` 手动预览 arXiv 研究简报。预览不会发送通知或写入状态。选中论文后，可以用 `arxiv-paper-reader` 深读；模型配置和偏好反馈见 [本地任务指南](AUTOMATIONS.md)。仓库不配置 GitHub Actions 自动触发这些任务。
+用 `python -m automations.run research-radar --dry-run --locale zh_cn` 手动预览 arXiv 研究简报。预览不会发送通知或写入状态。选中论文后，可以用 `researching` 深读；模型配置和偏好反馈见 [本地任务指南](AUTOMATIONS.md)。仓库不配置 GitHub Actions 自动触发这些任务。
 
 ## 新增一个 Skill
 

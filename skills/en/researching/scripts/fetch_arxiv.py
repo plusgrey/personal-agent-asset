@@ -30,7 +30,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-UA = "personal-agent-asset/arxiv-paper-reader (mailto:noreply@example.com)"
+UA = "personal-agent-asset/researching (mailto:noreply@example.com)"
 ATOM = "{http://www.w3.org/2005/Atom}"
 ARXIV_NS = "{http://arxiv.org/schemas/atom}"
 

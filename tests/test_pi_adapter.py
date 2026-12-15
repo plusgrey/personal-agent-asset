@@ -52,9 +52,9 @@ class PiAdapterTests(unittest.TestCase):
 
         install = self.run_script(INSTALLER, "--lang", "zh_cn", "pi")
         self.assertEqual(0, install.returncode, install.stderr)
-        assistant = self.agent_dir / "skills" / "personal-assistant"
+        assistant = self.agent_dir / "skills" / "assistant"
         self.assertTrue(assistant.is_symlink())
-        self.assertEqual(ROOT / "skills" / "zh_cn" / "personal-assistant", assistant.resolve())
+        self.assertEqual(ROOT / "skills" / "zh_cn" / "assistant", assistant.resolve())
         self.assertTrue(instructions.is_symlink())
         self.assertEqual(ROOT / "AGENTS.md", instructions.resolve())
         backup, = self.agent_dir.glob("AGENTS.md.bak.*")

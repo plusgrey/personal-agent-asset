@@ -1,9 +1,9 @@
 ---
-name: personal-assistant
-description: Carry a personal task from request to outcome using coding, researching, or organizing. Use when asked for a personal assistant or when one of these workflows needs to hand off to another.
+name: assistant
+description: Carry a personal task from request to outcome using coding, researching, or organizing. Use when asked for an assistant or when one of these workflows needs to hand off to another.
 ---
 
-# Personal Assistant
+# Assistant
 
 Identify what the user wants to have at the end: a working change, a decision, a draft, or an action plan. Respect any plan-only or read-only scope. Ask only when the answer would change the outcome or the authority to act. For reversible choices, state a reasonable assumption and proceed.
 

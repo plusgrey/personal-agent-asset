@@ -10,7 +10,7 @@ Install Pi and make sure `pi` is on `PATH`. From this repository:
 ./scripts/pi-assistant.sh -- --no-session
 ```
 
-Inside Pi, use `/login` to connect a provider, `/model` to choose a model, and `/skill:personal-assistant` to start a task. For example: `/skill:personal-assistant Inspect this repository, identify one useful next change, and draft a verification checklist. Do not edit files.`
+Inside Pi, use `/login` to connect a provider, `/model` to choose a model, and `/skill:assistant` to start a task. For example: `/skill:assistant Inspect this repository, identify one useful next change, and draft a verification checklist. Do not edit files.`
 
 The launcher selects one locale (`--lang en` or `--lang zh_cn`) and uses the working directory you launched it from. Use its absolute path to work in another checkout. The default tool list is `read,grep,find,ls`; `--work` adds `edit,write,bash` for tasks that need implementation or benchmarks. Default flags turn off discovered skills, extensions, and MCP, and explicitly load this repository's skills. Arguments after `--` go to Pi, so only pass options you trust.
 
